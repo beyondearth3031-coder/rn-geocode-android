@@ -1,7 +1,10 @@
 import { TurboModuleRegistry, type TurboModule } from 'react-native';
 
 export interface Spec extends TurboModule {
-  multiply(a: number, b: number): number;
+  reverseGeocode(
+    latitude: number,
+    longitude: number
+  ): { address: string[] | null; placeName: string };
 }
 
 export default TurboModuleRegistry.getEnforcing<Spec>('RnGeocodeAndroid');

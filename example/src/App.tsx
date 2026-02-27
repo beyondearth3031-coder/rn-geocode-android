@@ -1,12 +1,16 @@
 import { Text, View, StyleSheet } from 'react-native';
-import { multiply } from 'rn-geocode-android';
+import { reverseGeocode } from 'rn-geocode-android';
 
-const result = multiply(3, 7);
+const geocodeResult = reverseGeocode(11.052023, 77.036354);
 
 export default function App() {
   return (
     <View style={styles.container}>
-      <Text>Result: {result}</Text>
+      <Text>Place Name: {geocodeResult.placeName}</Text>
+      <Text>
+        Address:{' '}
+        {geocodeResult.address ? geocodeResult.address.join(', ') : 'N/A'}
+      </Text>
     </View>
   );
 }
